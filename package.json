@@ -10,7 +10,7 @@
     "check": "node scripts/check-syntax.js",
     "demo": "node scripts/test-build.js",
     "test": "node scripts/test-build.js",
-    "dist": "electron-builder --win nsis --x64"
+    "dist": "electron-builder --win nsis --x64 --publish never"
   },
   "engines": {
     "node": ">=18"
