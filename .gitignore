@@ -1,0 +1,26 @@
+# 依赖
+node_modules/
+
+# 构建与打包产物
+dist/
+build/
+*.payload.*
+latest.json
+
+# 本地项目草稿（保留目录占位）
+projects/*
+!projects/.gitkeep
+
+# 证书与私钥（切勿提交）
+*.pfx
+*.p12
+*.pvk
+*.key
+*.pem
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,86 @@
+{
+  "name": "installer-studio",
+  "productName": "Installer Studio",
+  "version": "1.0.0",
+  "description": "可视化 Windows 安装包制作工具",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "shot": "electron . --shot",
+    "demo": "node scripts/test-build.js",
+    "dist": "electron-builder --win nsis --x64"
+  },
+  "author": "ElvinWang",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ewwzf/0si1.git"
+  },
+  "homepage": "https://github.com/ewwzf/0si1#readme",
+  "bugs": {
+    "url": "https://github.com/ewwzf/0si1/issues"
+  },
+  "keywords": [
+    "installer",
+    "installer-builder",
+    "windows",
+    "setup",
+    "electron",
+    "nsis",
+    "packaging"
+  ],
+  "devDependencies": {
+    "electron": "^33.4.11",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.novastudio.installerstudio",
+    "productName": "Installer Studio",
+    "asar": true,
+    "compression": "normal",
+    "npmRebuild": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "package.json",
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*",
+      "lib/**/*",
+      "templates/**/*",
+      "demo/**/*",
+      "projects/**/*",
+      "README.md",
+      "LICENSE"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icon.ico",
+      "artifactName": "InstallerStudio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Installer Studio",
+      "uninstallDisplayName": "Installer Studio",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
+    }
+  }
+}
