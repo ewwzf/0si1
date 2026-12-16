@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: 语法检查与演示构建
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: 语法检查
+        run: npm run check
+
+      - name: 构建演示安装包
+        run: npm test
+
+      - name: 上传演示安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: demo-setup
+          path: build/demo/*.exe
+          if-no-files-found: error
+          retention-days: 14
+
+  package:
+    name: 客户端打包
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 打包客户端
+        run: npm run dist
+
+      - name: 上传客户端安装包
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-setup
+          path: dist/*.exe
+          if-no-files-found: error
+          retention-days: 14

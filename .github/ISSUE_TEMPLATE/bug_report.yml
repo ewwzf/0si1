@@ -1,0 +1,63 @@
+name: Bug 报告 (Bug Report)
+description: 报告一个缺陷或异常行为
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先搜索是否已有相同问题，并尽量提供复现步骤与日志。
+        如果涉及安全问题，请不要在这里提交，请按 [SECURITY.md](https://github.com/ewwzf/0si1/blob/main/SECURITY.md) 私下报告。
+  - type: input
+    id: version
+    attributes:
+      label: 版本与环境
+      description: 0SI1 版本、Windows 版本、Node.js 版本
+      placeholder: "0SI1 1.0.0 / Windows 11 23H2 / Node.js 22"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题出现的环节
+      options:
+        - 客户端界面 / 实时预览
+        - 构建安装包（lib/build.js、脚本）
+        - 生成的安装器 / 卸载器
+        - 自动更新器
+        - 代码签名
+        - 文档 / 其它
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 描述如何稳定复现这个问题
+      placeholder: |
+        1. 打开客户端，载入……
+        2. 在「外观素材」中……
+        3. 点击「生成安装包」……
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 如有构建日志、截图或报错信息请一并粘贴（注意隐去个人路径与证书信息）
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: 补充信息
+      description: 是否启用签名、自动更新、外置分卷？是否在干净系统上复现？
+    validations:
+      required: false
